@@ -1,0 +1,4 @@
+to use on fedora:
+```bash
+sudo dnf install avr-gcc avr-libc avrdude pkgconf systemd-devel @development-tools
+```

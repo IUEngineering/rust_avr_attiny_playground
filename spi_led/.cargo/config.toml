@@ -1,0 +1,9 @@
+[build]
+target = "avr-none"
+rustflags = ["-C", "target-cpu=attiny3217"]
+
+[target.'cfg(target_arch = "avr")']
+runner = "avrdude -c snap_updi -p attiny3217 -xmode=avr -e -U"
+
+[unstable]
+build-std = ["core"]
