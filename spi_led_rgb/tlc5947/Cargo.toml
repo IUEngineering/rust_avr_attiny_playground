@@ -1,0 +1,9 @@
+[package]
+name = "tlc5947"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+nb = "1.1.0"
+embedded-hal = "1.0.0"
+avr-device = { git = "https://github.com/Rahix/avr-device.git", rev = "ee1b9885ba0f71cd1b83d1e6422e9d9b27e32288", features = ["attiny3217", "rt"] }

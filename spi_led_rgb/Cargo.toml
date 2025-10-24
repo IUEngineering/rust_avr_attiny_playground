@@ -1,0 +1,25 @@
+[package]
+name = "spi_led_rgb"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ufmt = "0.2.0"
+nb = "1.1.0"
+embedded-hal = "1.0.0"
+avr-device = { git = "https://github.com/Rahix/avr-device.git", rev = "ee1b9885ba0f71cd1b83d1e6422e9d9b27e32288", features = ["attiny3217", "rt"] }
+tlc5947 = { version = "0.1.0", path = "tlc5947" }
+cfg-iif = "0.2"
+
+# Configure the build for minimal size - AVRs have very little program memory
+[profile.dev]
+panic = "abort"
+lto = true
+opt-level = "s"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+debug = true
+lto = true
+opt-level = "s"
